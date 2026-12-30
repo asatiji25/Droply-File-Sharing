@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Droply — Share without the wait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">d</span> droply<span class="brand-dot">.</span></a>
+  <nav><a href="#send">Send files</a><a href="#receive">Receive</a><a href="#activity">My transfers</a></nav>
+  <div class="account" id="accountArea"><button class="btn btn-ghost" id="loginOpen">Log in</button><button class="btn btn-primary" id="signupOpen">Get started <span>↗</span></button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow"><span class="pulse"></span> FILE SHARING, REIMAGINED</div>
+  <h1>Your files.<br><span>Your way.</span></h1>
+  <p class="hero-copy">Move big files between devices with a simple code.<br>No messy links. No endless waiting. Just drop and go.</p>
+  <div class="hero-actions"><a class="btn btn-primary btn-large" href="#send">Send a file <span>↗</span></a><a class="btn btn-glass btn-large" href="#receive">I have a code <span>↓</span></a></div>
+  <div class="trust-row"><span>✦ Up to 500 MB</span><span>↻ Resume interrupted uploads</span><span>⌁ Temporary access</span></div>
+  <div class="hero-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">✦</div><div class="float-chip chip-one">↗ <b>Send</b></div><div class="float-chip chip-two">⌁ <b>Receive</b></div><div class="float-chip chip-three">✓ <b>Secure</b></div></div>
+</section>
+<section class="workspace">
+  <div class="section-heading" id="send"><div><div class="eyebrow">01 / SEND SOMETHING</div><h2>Make a little transfer magic.</h2></div><span class="section-note">Your next share starts here.</span></div>
+  <div class="send-grid">
+    <article class="panel upload-panel">
+      <div class="panel-top"><div class="icon-bubble">↥</div><span class="tag">SENDER SPACE</span></div>
+      <h3>Drop it like it's hot.</h3><p class="muted">Choose a file or drag it into the space below. We'll take it from there.</p>
+      <div class="dropzone" id="dropzone"><div class="drop-icon">⇧</div><strong>Drop your file here</strong><span>or <button class="text-button" id="browseBtn">browse files</button></span><small>Maximum file size · 500 MB</small><input type="file" id="fileInput" hidden></div>
+      <div class="selected-file hidden" id="selectedFile"><span class="file-symbol">▤</span><div class="file-meta"><b id="selectedName"></b><small id="selectedSize"></small></div><button class="icon-button" id="removeFile" aria-label="Remove file">×</button></div>
+      <div class="progress-wrap hidden" id="progressWrap"><div class="progress-label"><b id="progressTitle">Preparing upload…</b><strong id="progressPct">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><small id="progressDetail">Your upload can resume if your connection drops.</small><button class="btn btn-ghost btn-small hidden" id="pauseBtn">Pause upload</button></div>
+      <button class="btn btn-primary btn-wide" id="uploadBtn" disabled>Choose a file to begin <span>↗</span></button>
+      <p class="fineprint">By uploading, you confirm you have the right to share this file.</p>
+    </article>
+    <article class="panel receive-panel" id="receive">
+      <div class="panel-top"><div class="icon-bubble icon-cyan">⌁</div><span class="tag">RECEIVER SPACE</span></div>
+      <h3>A code is all you need.</h3><p class="muted">Got a Droply code? Pop it in and your file is on its way.</p>
+      <label class="field-label" for="shareCode">YOUR DROP CODE</label><input class="code-input" id="shareCode" placeholder="DRP-XXXX-XXXX" maxlength="13" autocomplete="off">
+      <button class="btn btn-cyan btn-wide" id="findBtn">Find my file <span>→</span></button>
+      <div id="retrievalResult" class="retrieval-result hidden"></div>
+      <div class="receive-hint"><span>✧</span><div><b>Private by design</b><small>Codes expire automatically and can be revoked by the sender.</small></div></div>
+    </article>
+  </div>
+</section>
+<section class="activity-section" id="activity">
+  <div class="section-heading"><div><div class="eyebrow">02 / YOUR SPACE</div><h2>Transfers, in your orbit.</h2></div><button class="btn btn-ghost" id="refreshActivity">↻ Refresh activity</button></div>
+  <div id="activityContent" class="activity-empty"><div class="empty-icon">✧</div><h3>Your transfer story starts here.</h3><p>Log in to see files you've shared, manage access and revisit your history.</p><button class="btn btn-glass" id="activityLogin">Log in to continue</button></div>
+</section>
+<section class="bottom-cta"><div><div class="eyebrow">LESS FRICTION. MORE FLOW.</div><h2>Big files. Tiny effort.</h2><p>Share what matters, then get back to what matters.</p></div><a class="btn btn-primary btn-large" href="#send">Let's drop <span>↗</span></a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">d</span> droply<span class="brand-dot">.</span></a><span>Made for moving things forward.</span><span>© 2026 Droply</span></footer>
+<div class="modal-backdrop hidden" id="authModal"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="eyebrow">WELCOME TO YOUR SPACE</div><h2 id="authTitle">Welcome back.</h2><p class="muted" id="authSubtitle">Log in to manage your transfers.</p><form id="authForm"><label class="field-label">EMAIL ADDRESS</label><input type="email" id="authEmail" required placeholder="you@example.com"><label class="field-label">PASSWORD</label><input type="password" id="authPassword" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-primary btn-wide" id="authSubmit">Log in ↗</button></form><p class="switch-auth" id="authSwitch">New to Droply? <button class="text-button" id="switchMode">Create an account</button></p><div class="form-error" id="authError"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
